@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Permaz Motor Trading</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+body{
+  margin:0;
+  background:#0d0d0d;
+  color:#0f172a;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:
+    linear-gradient(rgba(10,0,0,.72),rgba(10,0,0,.93)),
+    radial-gradient(ellipse at top left, #cc000033, transparent 55%),
+    radial-gradient(ellipse at bottom right, #33000055, transparent 60%);
+  z-index:-2;
+}
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(circle at top,#ff000022,transparent 40%),
+    radial-gradient(circle at bottom,#1a0000,transparent 50%);
+  z-index:-1;
+}
+.wrap{max-width:980px;margin:auto;padding:34px 14px}
+
+/* HEADER */
+.header{text-align:center;margin-bottom:30px}
+.logo-wrap{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:120px;
+  height:120px;
+  background:linear-gradient(135deg,#cc0000,#880000);
+  border-radius:50%;
+  box-shadow:0 0 0 4px #ff000044, 0 20px 55px #cc000066;
+  margin-bottom:16px;
+  overflow:hidden;
+}
+.logo-wrap img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:50%;
+  display:none;
+}
+.logo-placeholder{
+  font-size:38px;
+  font-weight:900;
+  color:white;
+  letter-spacing:-1px;
+}
+h1{
+  color:white;
+  margin:0;
+  font-size:38px;
+  font-weight:900;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+h1 span{
+  color:#e60000;
+  text-shadow:0 0 24px #ff000077;
+}
+.sub{
+  display:inline-block;
+  background:linear-gradient(90deg,#cc0000,#ff2222);
+  color:white;
+  font-weight:900;
+  margin:14px 0 0;
+  font-size:14px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  padding:7px 22px;
+  border-radius:30px;
+  box-shadow:0 8px 20px #cc000044;
+}
+
+/* CARD */
+.card{
+  position:relative;
+  background:rgba(255,255,255,.97);
+  border-radius:26px;
+  padding:32px;
+  box-shadow:0 0 0 1px #cc000033, 0 30px 70px rgba(0,0,0,.55);
+  overflow:hidden;
+}
+.card::before{
+  content:"PERMAZ MOTOR";
+  position:absolute;
+  top:48%;
+  left:50%;
+  transform:translate(-50%,-50%) rotate(-28deg);
+  font-size:82px;
+  font-weight:900;
+  color:rgba(180,0,0,.04);
+  white-space:nowrap;
+  pointer-events:none;
+  user-select:none;
+}
+
+/* SECTIONS */
+.section{position:relative;margin-bottom:32px}
+.section h2{
+  font-size:17px;
+  font-weight:900;
+  color:white;
+  background:linear-gradient(90deg,#b80000,#e60000);
+  padding:12px 18px;
+  border-radius:10px;
+  margin:0 0 20px;
+  letter-spacing:1px;
+  box-shadow:0 6px 18px #cc000033;
+}
+
+/* GRIDS */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+
+label{font-size:13px;font-weight:800;display:block;margin-bottom:6px;color:#1a1a1a;text-transform:uppercase;letter-spacing:.5px}
+input,select,textarea{
+  width:100%;
+  padding:13px 14px;
+  border:1.5px solid #dde3ed;
+  border-radius:10px;
+  font-size:15px;
+  background:white;
+  color:#111;
+  transition:border-color .2s, box-shadow .2s;
+}
+input:focus,select:focus,textarea:focus{
+  outline:none;
+  border-color:#cc0000;
+  box-shadow:0 0 0 4px #cc000018;
+}
+textarea{min-height:90px;resize:vertical}
+.req{color:#cc0000}
+
+/* UPLOADS */
+.uploads{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.upload{
+  border:1.5px dashed #dde3ed;
+  border-radius:12px;
+  padding:14px;
+  text-align:center;
+  background:#fafbff;
+  transition:border-color .2s;
+}
+.upload:hover{border-color:#cc0000}
+.upload b{display:block;font-size:12px;margin-bottom:10px;color:#8b0000;text-transform:uppercase;letter-spacing:.4px}
+.upload input{font-size:12px;padding:8px}
+
+/* BUTTON */
+.btn{
+  width:100%;
+  background:linear-gradient(90deg,#990000,#e60000,#cc0000);
+  background-size:200% 100%;
+  color:white;
+  border:0;
+  border-radius:13px;
+  padding:20px;
+  font-size:19px;
+  font-weight:900;
+  cursor:pointer;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  box-shadow:0 16px 35px #cc000055;
+  transition:filter .2s, transform .1s;
+}
+.btn:hover:not(:disabled){filter:brightness(1.1);transform:translateY(-1px)}
+.btn:disabled{opacity:.7;cursor:not-allowed}
+
+.note{text-align:center;color:#64748b;font-size:12px;margin-top:14px}
+.note span{color:#cc0000;font-weight:700}
+
+/* PREVIEW */
+.preview{
+  white-space:pre-wrap;
+  background:#fff8f8;
+  border:1.5px solid #ffdddd;
+  border-radius:12px;
+  padding:16px;
+  margin-top:18px;
+  font-size:13px;
+  display:none;
+  color:#333;
+}
+
+/* DIVIDER */
+.divider{
+  height:2px;
+  background:linear-gradient(90deg,transparent,#cc000033,transparent);
+  margin:0 0 32px;
+  border:none;
+}
+
+footer{
+  text-align:center;
+  color:rgba(255,255,255,.45);
+  margin-top:28px;
+  font-size:13px;
+  letter-spacing:1px;
+}
+footer span{color:#cc0000}
+
+/* BADGE */
+.badge{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  background:rgba(204,0,0,.1);
+  border:1px solid #cc000033;
+  border-radius:20px;
+  padding:4px 12px;
+  font-size:11px;
+  font-weight:700;
+  color:#cc0000;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  margin-bottom:24px;
+}
+.badge-row{text-align:center;margin-bottom:8px}
+
+@media(max-width:800px){
+  .wrap{padding:24px 10px}
+  h1{font-size:26px}
+  .card{padding:20px;border-radius:20px}
+  .card::before{font-size:44px}
+  .grid,.grid2,.uploads{grid-template-columns:1fr}
+  .logo-wrap{width:90px;height:90px}
+  .logo-placeholder{font-size:28px}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="logo-wrap" id="logoWrap">
+      <img id="logoImg" src="" alt="Permaz Logo">
+      <span class="logo-placeholder" id="logoPlaceholder">PM</span>
+    </div>
+    <h1><span>PERMAZ</span> MOTOR TRADING</h1>
+    <div class="sub">🚗 Borang Permohonan Loan Kereta</div>
+  </div>
+
+  <div class="card">
+
+    <!-- SECTION 1: PEMOHON -->
+    <div class="section">
+      <h2>👤 MAKLUMAT PEMOHON</h2>
+      <div class="grid">
+        <div><label>Nama Penuh <span class="req">*</span></label><input id="nama" placeholder="Nama penuh seperti IC"></div>
+        <div><label>No. IC <span class="req">*</span></label><input id="ic" placeholder="000000-00-0000"></div>
+        <div><label>No. Telefon / WhatsApp <span class="req">*</span></label><input id="phone" placeholder="01X-XXXXXXX"></div>
+      </div>
+      <div style="margin-top:18px" class="grid">
+        <div><label>Alamat Penuh <span class="req">*</span></label><textarea id="alamat" placeholder="No. rumah, jalan, poskod, negeri..."></textarea></div>
+        <div>
+          <label>Jenis Pekerjaan <span class="req">*</span></label>
+          <select id="kerja">
+            <option>Slip Gaji</option>
+            <option>Gaji Cash</option>
+            <option>Berniaga Sendiri</option>
+            <option>Grab / E-hailing</option>
+            <option>Kerajaan</option>
+            <option>Swasta</option>
+          </select>
+        </div>
+        <div><label>Nama Majikan / Syarikat</label><input id="majikan" placeholder="Nama syarikat"></div>
+      </div>
+      <div style="margin-top:18px" class="grid">
+        <div><label>Pendapatan Bersih (RM)</label><input id="gaji" placeholder="Contoh: 3500"></div>
+        <div><label>Tempoh Bekerja</label><input id="tempoh" placeholder="Contoh: 2 Tahun"></div>
+        <div>
+          <label>Status CTOS / CCRIS</label>
+          <select id="ctos">
+            <option>Tidak Pasti</option>
+            <option>Tiada</option>
+            <option>CTOS</option>
+            <option>CCRIS</option>
+            <option>Blacklist</option>
+            <option>AKPK</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- SECTION 2: KERETA -->
+    <div class="section">
+      <h2>🚗 MAKLUMAT KERETA</h2>
+      <div class="grid">
+        <div><label>Model Kereta <span class="req">*</span></label><input id="model" placeholder="Contoh: Perodua Axia 2023"></div>
+        <div><label>Deposit (RM)</label><input id="deposit" placeholder="Contoh: 3000"></div>
+        <div><label>Ansuran Bulanan (RM)</label><input id="bulanan" placeholder="Contoh: 550"></div>
+      </div>
+      <div style="margin-top:18px" class="grid2">
+        <div>
+          <label>Tempoh Loan</label>
+          <select id="loan">
+            <option>Ikut Kelayakan</option>
+            <option>5 Tahun</option>
+            <option>7 Tahun</option>
+            <option>9 Tahun</option>
+          </select>
+        </div>
+        <div><label>Jumlah Blacklist (Jika Ada)</label><input id="blacklist" placeholder="Contoh: RM 5000"></div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- SECTION 3: DOKUMEN -->
+    <div class="section">
+      <h2>📄 DOKUMEN SOKONGAN</h2>
+      <div class="uploads">
+        <div class="upload"><b>IC Depan <span class="req">*</span></b><input id="icdepan" type="file" accept="image/*,application/pdf"></div>
+        <div class="upload"><b>IC Belakang <span class="req">*</span></b><input id="icbelakang" type="file" accept="image/*,application/pdf"></div>
+        <div class="upload"><b>Lesen Memandu</b><input id="lesen" type="file" accept="image/*,application/pdf"></div>
+        <div class="upload"><b>Payslip 1</b><input id="slip1" type="file" accept="image/*,application/pdf"></div>
+        <div class="upload"><b>Payslip 2</b><input id="slip2" type="file" accept="image/*,application/pdf"></div>
+        <div class="upload"><b>Payslip 3</b><input id="slip3" type="file" accept="image/*,application/pdf"></div>
+        <div class="upload"><b>Bank Statement</b><input id="bank" type="file" accept="image/*,application/pdf"></div>
+        <div class="upload"><b>Bil Utiliti / Lain-lain</b><input id="lain" type="file" accept="image/*,application/pdf"></div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- SECTION 4: TAMBAHAN -->
+    <div class="section">
+      <h2>💬 CATATAN TAMBAHAN</h2>
+      <textarea id="remark" placeholder="Masukkan sebarang maklumat tambahan di sini..."></textarea>
+    </div>
+
+    <button class="btn" onclick="sendWA()">📲 HANTAR PERMOHONAN KE WHATSAPP</button>
+    <div class="note">🔒 Maklumat anda adalah <span>SELAMAT</span> dan digunakan untuk semakan Permaz Motor Trading sahaja.</div>
+    <div id="preview" class="preview"></div>
+
+  </div>
+
+  <footer>© 2025 <span>Permaz Motor Trading</span> · Semua Hak Terpelihara</footer>
+</div>
+
+<script>
+// ── Replace with Permaz WhatsApp number ──
+const WA_NUMBER = "60123447511";
+
+// ── Replace with your Google Apps Script URL if needed ──
+const API_URL = "";
+
+function v(id){
+  const el = document.getElementById(id);
+  return el ? (el.value.trim() || "-") : "-";
+}
+
+function fileToBase64(id){
+  return new Promise((resolve)=>{
+    const input = document.getElementById(id);
+    if(!input || !input.files || input.files.length === 0){ resolve(null); return; }
+    const file = input.files[0];
+    const reader = new FileReader();
+    reader.onload = ()=> resolve({ id, name: file.name, type: file.type || "application/octet-stream", data: reader.result.split(",")[1] });
+    reader.onerror = ()=> resolve(null);
+    reader.readAsDataURL(file);
+  });
+}
+
+async function sendWA(){
+  const btn = document.querySelector(".btn");
+  const preview = document.getElementById("preview");
+
+  // Basic validation
+  const required = ["nama","ic","phone","alamat","model"];
+  for(const id of required){
+    const val = document.getElementById(id)?.value?.trim();
+    if(!val){
+      alert("Sila lengkapkan semua maklumat yang bertanda * sebelum hantar.");
+      document.getElementById(id).focus();
+      return;
+    }
+  }
+
+  btn.disabled = true;
+  btn.innerText = "⏳ Sedang menghantar permohonan...";
+
+  try{
+    const files = await Promise.all([
+      fileToBase64("icdepan"), fileToBase64("icbelakang"),
+      fileToBase64("lesen"),
+      fileToBase64("slip1"), fileToBase64("slip2"), fileToBase64("slip3"),
+      fileToBase64("bank"), fileToBase64("lain")
+    ]);
+
+    const data = {
+      nama: v("nama"), ic: v("ic"), phone: v("phone"), alamat: v("alamat"),
+      kerja: v("kerja"), majikan: v("majikan"), gaji: v("gaji"),
+      tempoh: v("tempoh"), ctos: v("ctos"), model: v("model"),
+      deposit: v("deposit"), bulanan: v("bulanan"), loan: v("loan"),
+      blacklist: v("blacklist"), remark: v("remark"),
+      files: files.filter(f => f !== null)
+    };
+
+    const msg =
+`🚗 PERMAZ MOTOR TRADING — PERMOHONAN LOAN KERETA
+
+👤 MAKLUMAT PEMOHON
+Nama        : ${data.nama}
+No. IC      : ${data.ic}
+Telefon     : ${data.phone}
+Alamat      : ${data.alamat}
+Pekerjaan   : ${data.kerja}
+Majikan     : ${data.majikan}
+Pendapatan  : RM ${data.gaji}
+Tempoh Kerja: ${data.tempoh}
+CTOS/CCRIS  : ${data.ctos}
+
+🚗 MAKLUMAT KERETA
+Model       : ${data.model}
+Deposit     : RM ${data.deposit}
+Bulanan     : RM ${data.bulanan}
+Tempoh Loan : ${data.loan}
+Blacklist   : ${data.blacklist}
+
+💬 CATATAN
+${data.remark}
+
+📎 Nota: Dokumen telah dihantar melalui borang Permaz Motor Trading.`;
+
+    preview.style.display = "block";
+    preview.textContent = msg;
+
+    // Send to Google Apps Script if URL provided
+    if(API_URL){
+      await fetch(API_URL, { method:"POST", mode:"no-cors", body: JSON.stringify(data) });
+    }
+
+    btn.innerText = "✅ Berjaya! Mengalih ke WhatsApp...";
+    setTimeout(()=>{
+      window.open("https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg), "_blank");
+      btn.disabled = false;
+      btn.innerText = "📲 HANTAR PERMOHONAN KE WHATSAPP";
+    }, 800);
+
+  } catch(err){
+    console.error(err);
+    alert("Ralat semasa menghantar. Sila cuba lagi.");
+    btn.disabled = false;
+    btn.innerText = "📲 HANTAR PERMOHONAN KE WHATSAPP";
+  }
+}
+</script>
+
+</body>
+</html>
